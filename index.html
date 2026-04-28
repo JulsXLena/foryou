@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 😌</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: #f472b6;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #message, #question {
+      margin-top: 20px;
+      font-size: 20px;
+      display: none;
+    }
+
+    /* ❤️ floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hey Juls 😏</h1>
+  <p>I wanted to show you what I'm skilled at… so I used it for something important 😌</p>
+
+  <button onclick="start()">Don’t click this 👀</button>
+
+  <!-- 🎵 Music -->
+  <audio id="bgmusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="message">
+    <p>Okay so… you clicked it 😂</p>
+    <p>I won’t lie, I made this just for you.</p>
+    <p>Somehow… out of everything I could’ve created,</p>
+    <p>I ended up using it to show you something 😄</p>
+    <p>And yeah… it’s definitely about you.</p>
+  </div>
+
+  <div id="question">
+    <p>So tell me… should I keep showing you more of what I can do? 😌</p>
+    <button onclick="yes()">Yes 😏</button>
+    <button onclick="yes()">Of course 😌</button>
+  </div>
+
+  <script>
+    function start() {
+      document.getElementById("message").style.display = "block";
+
+      // 🎵 play music
+      const music = document.getElementById("bgmusic");
+      music.play();
+
+      // ❤️ start hearts
+      setInterval(createHeart, 300);
+
+      setTimeout(() => {
+        document.getElementById("question").style.display = "block";
+      }, 2000);
+    }
+
+    function yes() {
+      document.body.innerHTML = "<h1>Good choice 😏</h1><p>I knew you'd appreciate that 😄</p>";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
